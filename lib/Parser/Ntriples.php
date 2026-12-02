@@ -134,13 +134,13 @@ class Ntriples extends Parser
         $obj = rtrim($obj, '.');
 
         if ($obj[0] !== '"') {
-            // URI or blank node — fall through
+            // URI or blank node -- fall through
             return $this->parseNonLiteralObject($obj, $lineNum);
         }
 
         // Parse literal value character by character to respect escape sequences.
         // Greedy regexes like /"(.+)"/ break when the value contains \".
-        // We just find the real closing quote — the raw N-Triples content
+        // We just find the real closing quote -- the raw N-Triples content
         // (with escape sequences intact) is passed to unescapeString which
         // handles all proper unescaping: \\, \n, \t, \b, \uXXXX, etc.
         $start = 1; // start after opening "
@@ -184,7 +184,6 @@ class Ntriples extends Parser
         // Plain literal
         return ['type' => 'literal', 'value' => $this->unescapeString($rawValue)];
     }
-
 
     /**
      * Parse an N-Triples document into an EasyRdf\Graph
