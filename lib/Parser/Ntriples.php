@@ -121,7 +121,7 @@ class Ntriples extends Parser
                 return $this->remapBnode($nodeid);
             }
         } else {
-            throw new Exception("Failed to parse subject: $sub", $lineNum);
+            throw new \Exception("Failed to parse subject: $sub", $lineNum);
         }
     }
 
@@ -157,13 +157,12 @@ class Ntriples extends Parser
         }
 
         if ($i >= $len) {
-            throw new Exception("Failed to parse object: $obj", $lineNum);
+            throw new \Exception("Failed to parse object: $obj", $lineNum);
         }
 
         $rawValue = substr($obj, $start, $i - $start);
         $after = substr($obj, $i + 1); // text after closing quote
 
-        // Check for datatype: ^^<iri>
         if (preg_match('/\^\^<([^<>]+)>/', $after, $dtMatches)) {
             return [
                 'type' => 'literal',
@@ -186,6 +185,40 @@ class Ntriples extends Parser
     }
 
     /**
+     * Parse a non-literal object (URI or blank node).
+     *
+     * @param string $obj  the object string from the N-Triples line
+     * @param int    $lineNum line number for error reporting
+     *
+     * @return array
+     */
+    protected function parseNonLiteralObject($obj, $lineNum)
+    {
+        // URI: <http://...>
+        if (preg_match('/<([^<>]+)>/', $obj, $matches)) {
+            return ['type' => 'uri', 'value' => $this->unescapeString($matches[1])];
+        }
+
+        // Blank node: _:identifier
+        if (preg_match('/_:([A-Za-z0-9]*)/', $obj, $matches)) {
+            if (empty($matches[1])) {
+                return [
+                    'type' => 'bnode',
+                    'value' => $this->graph->newBNodeId(),
+                ];
+            }
+            $nodeid = $this->unescapeString($matches[1]);
+
+            return [
+                'type' => 'bnode',
+                'value' => $this->remapBnode($nodeid),
+            ];
+        }
+
+        throw new \Exception('Failed to parse non-literal object: '.$obj, $lineNum);
+    }
+
+    /**
      * Parse an N-Triples document into an EasyRdf\Graph
      *
      * @param Graph  $graph   the graph to load the data into
@@ -195,7 +228,7 @@ class Ntriples extends Parser
      *
      * @return int The number of triples added to the graph
      *
-     * @throws Exception
+     * @throws \Exception
      * @throws \EasyRdf\Exception
      */
     public function parse($graph, $data, $format, $baseUri)
@@ -222,7 +255,7 @@ class Ntriples extends Parser
                 // Blank line
                 continue;
             } else {
-                throw new Exception('Failed to parse statement', $lineNum);
+                throw new \Exception('Failed to parse statement', $lineNum);
             }
         }
 
