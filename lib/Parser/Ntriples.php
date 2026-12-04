@@ -121,7 +121,7 @@ class Ntriples extends Parser
                 return $this->remapBnode($nodeid);
             }
         } else {
-            throw new Exception("Failed to parse subject: $sub on line $lineNum", $lineNum);
+            throw new Exception("Failed to parse subject: $sub", $lineNum);
         }
     }
 
@@ -157,7 +157,7 @@ class Ntriples extends Parser
         }
 
         if ($i >= $len) {
-            throw new Exception("Failed to parse object: $obj on line $lineNum", $lineNum);
+            throw new Exception("Failed to parse object: $obj", $lineNum);
         }
 
         $rawValue = substr($obj, $start, $i - $start);
