@@ -121,7 +121,7 @@ class Ntriples extends Parser
                 return $this->remapBnode($nodeid);
             }
         } else {
-            throw new \Exception("Failed to parse subject: $sub", $lineNum);
+            throw new Exception("Failed to parse subject: $sub", $lineNum);
         }
     }
 
@@ -157,7 +157,7 @@ class Ntriples extends Parser
         }
 
         if ($i >= $len) {
-            throw new \Exception("Failed to parse object: $obj", $lineNum);
+            throw new Exception("Failed to parse object: $obj", $lineNum);
         }
 
         $rawValue = substr($obj, $start, $i - $start);
@@ -215,7 +215,7 @@ class Ntriples extends Parser
             ];
         }
 
-        throw new \Exception('Failed to parse non-literal object: '.$obj, $lineNum);
+        throw new Exception('Failed to parse non-literal object: '.$obj, $lineNum);
     }
 
     /**
@@ -228,7 +228,7 @@ class Ntriples extends Parser
      *
      * @return int The number of triples added to the graph
      *
-     * @throws \Exception
+     * @throws Exception
      * @throws \EasyRdf\Exception
      */
     public function parse($graph, $data, $format, $baseUri)
@@ -255,7 +255,7 @@ class Ntriples extends Parser
                 // Blank line
                 continue;
             } else {
-                throw new \Exception('Failed to parse statement', $lineNum);
+                throw new Exception('Failed to parse statement', $lineNum);
             }
         }
 
