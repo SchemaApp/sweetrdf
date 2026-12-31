@@ -4,14 +4,17 @@ on:
   pull_request:
     types: [labeled, unlabeled, opened, edited, synchronize]
 
+permissions:
+  contents: read
+
 jobs:
   enforce-labels:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v3
-        with:
-          token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
+        uses: actions/checkout@v4
 
+      # The central action lives in a private repository that this workflow cannot download.
+      # Use the same label rules locally.
       - name: Enforce PR Labels
-        uses: SchemaApp/SchemaApp/.github/actions/label-enforcer@master
+        run: python3 .github/scripts/enforce_labels.py
