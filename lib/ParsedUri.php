@@ -69,6 +69,8 @@ class ParsedUri
     {
         if (\is_string($uri)) {
             if (preg_match(self::URI_REGEX, $uri, $matches)) {
+                /** @var array<int,string> $matches */
+                $matches = $matches;
                 if (!empty($matches[1])) {
                     $this->scheme = isset($matches[2]) ? $matches[2] : '';
                 }
