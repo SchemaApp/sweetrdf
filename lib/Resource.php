@@ -863,6 +863,7 @@ class Resource implements \ArrayAccess, \JsonSerializable
      *
      * @return array
      */
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return [

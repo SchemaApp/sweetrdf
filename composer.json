@@ -59,6 +59,7 @@
         "psr-4": {
             "Test\\": "test/",
             "Tests\\": "tests/"
-        }
+        },
+        "exclude-from-classmap": ["test/http-stubs.php"]
     }
 }

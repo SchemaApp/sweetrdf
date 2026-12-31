@@ -1,6 +1,7 @@
 <?php
 
 // Minimal definitions for optional HTTP integrations when their packages are not installed.
+
 namespace Laminas\Http {
     if (!class_exists('Laminas\Http\Response', false)) {
         class Response
