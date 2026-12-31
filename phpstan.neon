@@ -4,7 +4,7 @@ includes:
 parameters:
     bootstrapFiles:
         - vendor/autoload.php
-        - test/zend-http-stubs.php
+        - test/http-stubs.php
 
     fileExtensions:
         - php
