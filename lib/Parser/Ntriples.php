@@ -133,7 +133,7 @@ class Ntriples extends Parser
         // Strip trailing dot if present
         $obj = rtrim($obj, '.');
 
-        if ($obj[0] !== '"') {
+        if ('"' !== $obj[0]) {
             // URI or blank node -- fall through
             return $this->parseNonLiteralObject($obj, $lineNum);
         }
@@ -145,14 +145,14 @@ class Ntriples extends Parser
         // handles all proper unescaping: \\, \n, \t, \b, \uXXXX, etc.
         $start = 1; // start after opening "
         $i = $start;
-        $len = strlen($obj);
+        $len = \strlen($obj);
         while ($i < $len) {
-            if ($obj[$i] === '\\' && $i + 1 < $len) {
+            if ('\\' === $obj[$i] && $i + 1 < $len) {
                 $i += 2; // skip escape sequence
-            } elseif ($obj[$i] === '"') {
+            } elseif ('"' === $obj[$i]) {
                 break; // found the closing quote
             } else {
-                $i++;
+                ++$i;
             }
         }
 
@@ -187,7 +187,7 @@ class Ntriples extends Parser
     /**
      * Parse a non-literal object (URI or blank node).
      *
-     * @param string $obj  the object string from the N-Triples line
+     * @param string $obj     the object string from the N-Triples line
      * @param int    $lineNum line number for error reporting
      *
      * @return array

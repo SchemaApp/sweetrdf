@@ -2,14 +2,7 @@
     "name": "schemaapp/sweetrdf",
     "description": "EasyRdf is a PHP library designed to make it easy to consume and produce RDF.",
     "type": "library",
-    "keywords": [
-        "RDF",
-        "Semantic Web",
-        "Linked Data",
-        "Turtle",
-        "RDFa",
-        "SPARQL"
-    ],
+    "keywords": ["RDF", "Semantic Web", "Linked Data", "Turtle", "RDFa", "SPARQL"],
     "license": "BSD-3-Clause",
     "authors": [
         {
@@ -32,26 +25,25 @@
         }
     ],
     "replace": {
-        "easyrdf/easyrdf": "1.1.*"
+        "easyrdf/easyrdf":"1.1.*"
     },
     "require": {
         "php": "^8.0",
-        "ext-dom": "*",
+        "ext-dom" : "*",
         "ext-mbstring": "*",
         "ext-pcre": "*",
-        "ext-xmlreader": "*",
-        "lib-libxml": "*",
+        "ext-xmlreader" : "*",
+        "lib-libxml" : "*",
         "sweetrdf/rdf-helpers": "^1.0"
     },
     "require-dev": {
-        "friendsofphp/php-cs-fixer": "^3.0",
+        "friendsofphp/php-cs-fixer": "3.20.0",
         "ml/json-ld": "^1.0",
         "phpunit/phpunit": "^9.5.0|^10.0.0",
         "phpstan/phpstan": "^1.0",
         "phpstan/phpstan-phpunit": "^1.0",
         "semsol/arc2": "^3",
-        "zendframework/zend-http": "^2",
-        "laminas/laminas-http": "^2.14"
+        "laminas/laminas-http": "^2"
     },
     "autoload": {
         "psr-4": {

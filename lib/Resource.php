@@ -867,7 +867,7 @@ class Resource implements \ArrayAccess, \JsonSerializable
     {
         return [
             '@type' => 'URI',
-            '@value' => $this->uri
+            '@value' => $this->uri,
         ];
     }
 }
