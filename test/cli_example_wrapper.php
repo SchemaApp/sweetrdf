@@ -36,5 +36,21 @@ parse_str(implode('&', $argv), $_GET);
 // Copy the GET parameters into the REQUEST variable
 $_REQUEST = $_GET;
 
+// Use a recorded DBpedia response for the SPARQL examples, so their tests
+// do not depend on the availability of dbpedia.org.
+if (in_array(basename($EXAMPLE_FILE), ['basic_sparql.php', 'sparql_queryform.php'], true)) {
+    require __DIR__.'/bootstrap.php';
+
+    $body = '{"head":{"vars":["country","label"]},"results":{"bindings":[{"country":{"type":"uri","value":"http://dbpedia.org/resource/3G_countries"},"label":{"type":"literal","xml:lang":"en","value":"3G countries"}}]}}';
+    $client = new \Test\MockClass\Http\MockClient();
+    foreach (['GET', 'POST'] as $method) {
+        $client->addMock($method, null, $body, [
+            'headers' => ['Content-Type' => 'application/sparql-results+json'],
+            'callback' => static fn (\EasyRdf\Http\Client $request): bool => 'http://dbpedia.org/sparql' === explode('?', $request->getUri(), 2)[0],
+        ]);
+    }
+    \EasyRdf\Http::setDefaultHttpClient($client);
+}
+
 // Run the example
 require $EXAMPLE_FILE;
