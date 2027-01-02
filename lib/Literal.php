@@ -154,7 +154,9 @@ class Literal implements \JsonSerializable
      * returns '\EasyRdf\Literal\Date'
      *
      * @param string $datatype The datatype (e.g. xsd:date)
+     *
      * @return string|null The string representation of the PHP class associated with the RDF datatype
+     *
      * @throws \InvalidArgumentException
      */
     public static function getDatatypeMapping($datatype)
@@ -164,6 +166,7 @@ class Literal implements \JsonSerializable
         }
 
         $datatype = RdfNamespace::expand($datatype);
+
         return self::$datatypeMap[$datatype] ?? null;
     }
 
@@ -345,6 +348,7 @@ class Literal implements \JsonSerializable
      *
      * @return array
      */
+    #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
         return [

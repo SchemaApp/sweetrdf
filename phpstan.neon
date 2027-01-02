@@ -4,6 +4,7 @@ includes:
 parameters:
     bootstrapFiles:
         - vendor/autoload.php
+        - test/http-stubs.php
 
     fileExtensions:
         - php

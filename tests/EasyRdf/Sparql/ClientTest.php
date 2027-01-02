@@ -519,7 +519,7 @@ class ClientTest extends TestCase
         $response->method('isSuccessful')->willReturn(true);
 
         // client
-        $easyRdfHttpClient = $this->getMockBuilder(\Zend\Http\Client::class)->disableOriginalConstructor()->getMock();
+        $easyRdfHttpClient = $this->getMockBuilder(\Laminas\Http\Client::class)->disableOriginalConstructor()->getMock();
         $easyRdfHttpClient->method('send')->willReturn($response);
         $easyRdfHttpClient
             ->expects($this->exactly(1))

@@ -151,6 +151,37 @@ class NtriplesTest extends TestCase
         $this->assertSame('xsd:integer', $int->getDatatype());
     }
 
+    public function testParseLiteralWithEscapedQuoteBeforeAt()
+    {
+        $count = $this->parser->parse(
+            $this->graph,
+            '<http://example.com/a> <http://example.com/b> "prefix \"@id\" suffix" .',
+            'ntriples',
+            null
+        );
+        $this->assertSame(1, $count);
+
+        $literal = $this->graph->get('http://example.com/a', '<http://example.com/b>');
+        $this->assertSame('prefix "@id" suffix', $literal->getValue());
+        $this->assertNull($literal->getLang());
+    }
+
+    public function testParseLiteralWithEscapedQuoteBeforeAtAndLanguageTag()
+    {
+        $graph = new Graph();
+        $count = $this->parser->parse(
+            $graph,
+            '<http://example.com/a> <http://example.com/b> "prefix \"@id\" suffix"@en .',
+            'ntriples',
+            null
+        );
+        $this->assertSame(1, $count);
+
+        $literal = $graph->get('http://example.com/a', '<http://example.com/b>');
+        $this->assertSame('prefix "@id" suffix', $literal->getValue());
+        $this->assertSame('en', $literal->getLang());
+    }
+
     public function testParseEscapedTab()
     {
         $count = $this->parser->parse(

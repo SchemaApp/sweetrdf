@@ -182,7 +182,6 @@ class Client
     /**
      * Get the Configuration Given a Name.
      *
-     * @param string $name
      * @return mixed|null
      */
     public function getConfig(string $name)

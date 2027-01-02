@@ -69,11 +69,12 @@ class SparqlqueryformTest extends TestCase
                     '  ?country rdf:type dbo:Country . '.
                     '  ?country rdfs:label ?label .'.
                     '  FILTER ( lang(?label) = "en" ) '.
+                    '  FILTER CONTAINS(LCASE(STR(?label)), "3g")'.
                     '} ORDER BY ?label LIMIT 5',
             ]
         );
-        $this->assertStringContainsString('>http://dbpedia.org/resource/10th_century</a>', $output);
-        $this->assertStringContainsString('>&quot;10th century&quot;@en</span>', $output);
+        $this->assertStringContainsString('>http://dbpedia.org/resource/3G_countries</a>', $output);
+        $this->assertStringContainsString('>&quot;3G countries&quot;@en</span>', $output);
     }
 
     public function testDbpediaCountriesText()
@@ -87,12 +88,13 @@ class SparqlqueryformTest extends TestCase
                     '  ?country rdf:type dbo:Country . '.
                     '  ?country rdfs:label ?label .'.
                     '  FILTER ( lang(?label) = "en" ) '.
+                    '  FILTER CONTAINS(LCASE(STR(?label)), "3g")'.
                     '} ORDER BY ?label LIMIT 5',
                 'text' => 1,
             ]
         );
 
-        $this->assertStringContainsString('| http://dbpedia.org/resource/10th_century', $output);
-        $this->assertStringContainsString('| &quot;10th century&quot;@en', $output);
+        $this->assertStringContainsString('| http://dbpedia.org/resource/3G_countries', $output);
+        $this->assertStringContainsString('| &quot;3G countries&quot;@en', $output);
     }
 }
